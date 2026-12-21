@@ -33,7 +33,37 @@ To develop a C program using the static storage class in a function with a param
 ### Step 8:
   Stop
 # Program:
+#include <stdio.h>
+
+/* Function with parameter, no return value, using static variable */
+void display(int n) {
+    static float base = 100.25f;
+    float result;
+
+    result = base + n;
+    printf("%.2f\t\t", result);
+
+    base += 100.25f;
+}
+
+int main() {
+    int input, i;
+
+    printf("Enter an integer: ");
+    scanf("%d", &input);
+
+    printf("Output:\n");
+    for (i = 1; i <= 5; i++) {
+        display(input);
+    }
+    printf("\n");
+
+    return 0;
+}
 # Output:
+Enter an integer: 1
+Output:
+101.25		201.50		301.75		402.00		502.25		
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -79,7 +109,95 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
+#include <stdio.h>
+
+/* Arithmetic operation functions */
+int add(int a, int b) {
+    return a + b;
+}
+
+int subtract(int a, int b) {
+    return a - b;
+}
+
+int multiply(int a, int b) {
+    return a * b;
+}
+
+float divide(int a, int b) {
+    if (b == 0) {
+        printf("Error: Division by zero!\n");
+        return 0;
+    }
+    return (float)a / b;
+}
+
+int main() {
+    int num1, num2, choice;
+    int (*operation)(int, int);
+    int result;
+
+    printf("Enter first number: ");
+    scanf("%d", &num1);
+    printf("Enter second number: ");
+    scanf("%d", &num2);
+
+    printf("\nSelect operation:\n");
+    printf("1. Add\n");
+    printf("2. Subtract\n");
+    printf("3. Multiply\n");
+    printf("4. Divide\n");
+    printf("Enter your choice (1-4): ");
+    scanf("%d", &choice);
+
+    switch (choice) {
+        case 1:
+            operation = add;
+            break;
+        case 2:
+            operation = subtract;
+            break;
+        case 3:
+            operation = multiply;
+            break;
+        case 4:
+            operation = divide;
+            break;
+        default:
+            printf("Invalid choice!\n");
+            return 1;
+    }
+
+    result = operation(num1, num2);
+
+    switch (choice) {
+        case 1:
+            printf("%d + %d = %d\n", num1, num2, result);
+            break;
+        case 2:
+            printf("%d - %d = %d\n", num1, num2, result);
+            break;
+        case 3:
+            printf("%d * %d = %d\n", num1, num2, result);
+            break;
+        case 4:
+            printf("%d / %d = %.2f\n", num1, num2, (float)result);
+            break;
+    }
+
+    return 0;
+}
 # Output:
+Enter first number: 10
+Enter second number: 3
+
+Select operation:
+1. Add
+2. Subtract
+3. Multiply
+4. Divide
+Enter your choice (1-4): 1
+10 + 3 = 13
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -123,7 +241,78 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+
+struct employee {
+    int eno;
+    char ename[50];
+    float salary;
+};
+
+int main() {
+    struct employee emp[100];
+    int n, i;
+    float high;
+
+    /* Input number of employees */
+    printf("Enter the number of employees: ");
+    scanf("%d", &n);
+
+    /* Input employee details */
+    printf("\nEnter employee details:\n");
+    for (i = 0; i < n; i++) {
+        printf("\nEmployee %d:\n", i + 1);
+        printf("Enter employee number: ");
+        scanf("%d", &emp[i].eno);
+        printf("Enter employee name: ");
+        getchar(); /* Consume newline left by scanf */
+        fgets(emp[i].ename, 50, stdin);
+        /* Remove trailing newline from fgets */
+        emp[i].ename[strcspn(emp[i].ename, "\n")] = '\0';
+        printf("Enter salary: ");
+        scanf("%f", &emp[i].salary);
+    }
+
+    /* Find the highest salary */
+    high = emp[0].salary;
+    for (i = 1; i < n; i++) {
+        if (emp[i].salary > high) {
+            high = emp[i].salary
 # Output:
+Enter the number of employees: 4
+
+Enter employee details:
+
+Employee 1:
+Enter employee number: 101
+Enter employee name: John Smith
+Enter salary: 55000.00
+
+Employee 2:
+Enter employee number: 102
+Enter employee name: Jane Doe
+Enter salary: 72000.50
+
+Employee 3:
+Enter employee number: 103
+Enter employee name: Bob Wilson
+Enter salary: 68000.00
+
+Employee 4:
+Enter employee number: 104
+Enter employee name: Alice Brown
+Enter salary: 72000.50
+
+
+Employee(s) with the highest salary:
+
+Employee Number: 102
+Employee Name: Jane Doe
+Salary: 72000.50
+
+Employee Number: 104
+Employee Name: Alice Brown
+Salary: 72000.50
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -166,7 +355,34 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 9:
   Stop
 # Program:
+#include <stdio.h>
+
+/* Structure to store date details */
+struct date {
+    int c_date, c_month, c_year;   /* Current date */
+    int b_date, b_month, b_year;   /* Birth date */
+    int cal_date, cal_month, cal_year; /* Calculated age */
+};
+
+/* Function to calculate age, passing structure by reference */
+void findAge(struct date *d) {
+    int month_days[] = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+
+    /* Check if birth date is greater than current date */
+    if (d->b_date > d->c_date) {
+        d->c_date += month_days[d->c_month]; /* Add days of previous month */
+        d->c_month--; /* Decrease current month by 1 */
+
+        /* If month becomes 0, adjust to previous year */
+        if (d->c_month ==
 # Output:
+Enter current date (DD MM YYYY): 15 6 2024
+Enter birth date (DD MM YYYY): 25 3 1995
+
+Present Age:
+Years: 29
+Months: 2
+Days: 21
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -202,7 +418,35 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+
+/* Define a union with an integer and a character member */
+union abc {
+    int a;
+    char b;
+};
+
+int main() {
+    union abc var;       /* Union variable */
+    union abc *ptr;      /* Pointer to union */
+
+    ptr = &var;          /* Assign address of var to ptr */
+
+    printf("Enter an integer value: ");
+    scanf("%d", &ptr->a);
+
+    printf("\nValue accessed using union pointer:\n");
+    printf("As integer: %d\n", ptr->a);
+    printf("As character: %c\n", ptr->b);
+
+    return 0;
+}
 # Output:
+Enter an integer value: 90
+
+Value accessed using union pointer:
+As integer: 90
+As character: Z
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
